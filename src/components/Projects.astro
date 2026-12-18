@@ -1,0 +1,102 @@
+---
+const projects = [
+  {
+    label: '01 / SOCO Engineers · Scheduling',
+    title: 'From 30 seconds to 3',
+    problem: 'Opening the project scheduler took half a minute. The replacement also needed to let people move tasks directly on a Gantt chart and catch scheduling conflicts.',
+    decision: 'I rebuilt the scheduler in React with plain CSS. I paired drag-and-drop rescheduling with conflict detection so users could check a change while working on the timeline.',
+    result: 'I delivered the rebuild in six weeks. The scheduler now loads in three seconds, a 90% reduction.',
+    caption: 'Scheduler load time',
+    steps: ['Before · 30 s', 'After · 3 s'],
+  },
+  {
+    label: '02 / SOCO Engineers · Reporting',
+    title: 'Keeping the backend in place',
+    problem: 'Our legacy HTML reports relied on jQuery. The planned migration would have tied up the backend team for months rewriting a reporting module.',
+    decision: 'I moved the migration boundary to the web app. I ported the full set of reports to Next.js, keeping the existing backend responsible for the data.',
+    result: 'The port took two weeks and freed the backend team from the planned rewrite.',
+    caption: 'Migration scope · Illustration',
+    steps: ['jQuery reports', '↓', 'Next.js reports', 'Existing backend retained'],
+  },
+  {
+    label: '03 / The Octopus AI · Restaurants',
+    title: 'From the till to sales analytics',
+    problem: 'A restaurant team needs to ring up sales during service and review them afterward. I built The Octopus AI for the Saudi market around those two jobs.',
+    decision: 'I used Next.js for the web app and Electron for the desktop experience. Express and Supabase support the application behind those interfaces.',
+    result: 'The platform brings point of sale and analytics together across web and desktop.',
+    caption: 'Application layers · Illustration',
+    steps: ['Next.js web + Electron desktop', 'Express API', 'Supabase'],
+  },
+];
+---
+<section class="shell projects" aria-label="Project case studies">
+  {projects.map((project, index) => (
+    <article>
+      <div>
+        <p class="label">{project.label}</p>
+        <h2>{project.title}</h2>
+        <p>{project.problem}</p>
+        <p>{project.decision}</p>
+        <p><strong>{project.result}</strong></p>
+      </div>
+      <figure>
+        <figcaption class="label">{project.caption}</figcaption>
+        {project.steps.map((step, i) => (
+          index === 0 ? <div>{step}<span class="bar" style={i ? 'width:10%' : 'width:100%'}></span></div>
+          : step === '↓' ? <span aria-hidden="true">↓</span> : <div class="layer">{step}</div>
+        ))}
+      </figure>
+    </article>
+  ))}
+  <aside>
+    <h2>More projects</h2>
+    <p><strong>SIMuSPACE</strong> · A Next.js platform for BMW’s computer-aided design and engineering workflows.</p>
+    <p><strong>Legacy Suite</strong> · An Angular application for managing crypto assets.</p>
+    <p><strong>Sypore Portal</strong> · A medical billing app for patient communication and provider insights.</p>
+  </aside>
+</section>
+
+<style>
+  article, aside {
+    border-top: 1px solid var(--border);
+    padding-block: var(--sp-12);
+  }
+  article {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: var(--sp-12);
+  }
+  h2 { font-size: var(--fs-h2); margin-top: var(--sp-2); }
+  p + p, h2 + p { margin-top: var(--sp-4); }
+  figure {
+    margin: 0;
+    padding: var(--sp-6);
+    border-radius: var(--radius-card);
+    background: var(--surface-sunken);
+    display: grid;
+    gap: var(--sp-3);
+    text-align: center;
+    font-size: var(--fs-small);
+  }
+  figcaption { margin-bottom: var(--sp-2); }
+  .layer {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: var(--sp-3);
+    border-radius: var(--radius);
+  }
+  .layer:last-child { background: var(--accent-wash); }
+  .bar {
+    display: block;
+    background: var(--muted);
+    height: var(--sp-3);
+    margin-top: var(--sp-2);
+    border-radius: var(--radius);
+  }
+  figure div:last-child .bar { background: var(--accent); }
+  figure:has(.bar) { text-align: left; }
+  @media (max-width: 760px) {
+    article { grid-template-columns: 1fr; gap: var(--sp-6); }
+  }
+</style>

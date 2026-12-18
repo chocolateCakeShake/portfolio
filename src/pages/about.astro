@@ -5,23 +5,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const principles = [
   {
     n: '01',
-    h: 'Start with the problem, not the stack.',
-    p: 'The tools are a means. I figure out what a problem actually needs — then pick, or learn, whatever gets it shipped. Angular one year, on-chain integrations the next.',
+    h: 'Question the scope.',
+    p: 'When we needed to move legacy reports, I looked at what could stay in place. Moving the HTML reports to Next.js saved the backend team months of work.',
   },
   {
     n: '02',
-    h: 'Ship, then harden.',
-    p: 'Get it in front of real users, then stabilize and raise the bar. A two-month MVP taken to production beats a perfect thing that never ships.',
+    h: 'Stay involved after launch.',
+    p: 'At Avento Labs, I built an MVP in two months, took it into production and stayed on to stabilize it. Today I’m the escalation point for production incidents at SOCO.',
   },
   {
     n: '03',
-    h: 'Raise the floor for the team.',
-    p: 'Standards, review, tooling, hiring, mentoring. I lead a 4-engineer team — my job is making everyone around me faster and safer, not just writing code.',
+    h: 'Hire for the work we do.',
+    p: 'Across two hiring cycles, I wrote job descriptions, designed coding exercises around our product and interviewed candidates. Once people join, I review every merge.',
   },
   {
     n: '04',
-    h: 'Use AI like an engineer.',
-    p: 'I rolled out Claude Code org-wide with a structured CLAUDE.md hierarchy and custom commands. Leverage, applied with judgment — not hype.',
+    h: 'Share context across the team.',
+    p: 'I rolled out Claude Code across SOCO. I maintain layered CLAUDE.md files and custom commands so engineers can reuse project instructions and common workflows.',
   },
 ];
 
@@ -49,22 +49,19 @@ const education = [
 ];
 ---
 
-<BaseLayout title="About — Abdullah" description="A generalist software engineer who leads a team — problem-first, stack-agnostic, and deliberately broad.">
+<BaseLayout title="About — Abdullah" description="How Abdullah approaches engineering leadership, hiring, architecture and production support at SOCO Engineers.">
   <section class="intro shell">
     <p class="label">About</p>
     <h1 class="intro__title">A generalist, on purpose.</h1>
     <div class="intro__lede">
       <p>
-        I'm a software engineer who refuses to be defined by a single stack.
-        Handed a problem, I work out what it really needs — a React frontend, a
-        C# service, an on-chain integration, a desktop app, a two-month MVP —
-        and I ship it.
+        I learned Angular and TypeScript on the job at Hardstone. Soon I was
+        contributing to C# and Python services too. At Avento Labs, I took a
+        wallet from a blank Ionic project to the Google Play Store.
       </p>
       <p>
-        Six years in, that range is the point. I've picked up new stacks on the
-        job under deadline, rebuilt critical systems from scratch, and now lead a
-        team building software BMW depends on. The code is only half of it: I
-        hire, review, mentor, and stay the calm one when production is on fire.
+        Today I lead four engineers at SOCO. I work with our product owner to
+        plan sprints, make architecture decisions and write code alongside the team.
       </p>
     </div>
   </section>
@@ -88,11 +85,7 @@ const education = [
   <section class="caps shell" aria-label="Capabilities">
     <header class="caps__head">
       <p class="label">Capabilities</p>
-      <h2 class="caps__title">Evidence, not identity.</h2>
-      <p class="caps__note">
-        A broad toolkit picked up across real projects. The list is long by
-        design — none of it is the point on its own.
-      </p>
+      <h2 class="caps__title">Tools I’ve used in production</h2>
     </header>
     <div class="caps__panel">
       {capabilities.map((c) => (

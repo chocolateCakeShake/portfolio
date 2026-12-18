@@ -6,8 +6,7 @@ positioning, design language, and conventions. Update it as the site evolves.
 ## Who this is for
 
 Abdullah — **Lead Software Engineer**. A *generalist*, marketed on **capability
-and problems solved**, NOT tied to a single stack or "frontend" label. Six years
-shipping production software across web, mobile, desktop, and chain. Currently
+and problems solved**, NOT tied to a single stack or "frontend" label. Experience shipping production software across web, mobile, desktop, and chain. Currently
 leads a 4-engineer team building BMW-facing systems @ SOCO, Lahore PK (UTC+5).
 
 ### Positioning rules (do not violate)
@@ -62,12 +61,10 @@ just **"Abdullah"**, slightly larger, no title chip. Theme toggle is a
 **conventional sun/moon icon button** (no over-engineering).
 
 ### Page status
-- **Home** — done & signed off. Full-height hero (eyebrow "Generalist by design"
-  → "I ship — whatever the stack." → lede → 2 CTAs → "At a glance" spec panel) +
-  recessed "Selected outcomes" KPI band.
-- **Work** — done. The **"Overlap Map"** (Gantt of concurrent roles, Jan 2019 →
-  now axis) + reverse-chron problem→outcome detail cards. Cobalt-Tec 2019 is
-  included (user approved) but has only a placeholder line — **no real detail /
+- **Home** — hands-on engineering leadership, scheduler results, profile and outcomes.
+- **Work** — three project stories and selected projects in Projects.astro,
+  followed by the career timeline (updated at build time) and role details.
+  Cobalt-Tec is included (user approved) but has only a placeholder line — **no real detail /
   metrics / stack yet**; ask Abdullah to fill it in. SOCO is labelled "Lead
   Software Engineer" (reframed from the résumé's "Lead Frontend Engineer").
 - **About** — done. Generalist narrative → four "how I work" principle cards →

@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Problems solved — receipts, not a skills list. Tech is the means, not the point.
 const receipts = [
-  { k: 'Load time', v: '30s → 3s', d: 'Rebuilt a critical scheduler from scratch' },
-  { k: 'Migration', v: '2 weeks', d: 'Ported legacy jQuery reports to Next.js' },
+  { k: 'Load time', v: '30s → 3s', d: '90% less waiting for the scheduler to load' },
+  { k: 'Migration', v: '2 weeks', d: 'Moved reporting to Next.js and avoided months of backend work' },
   { k: '0 → MVP', v: '2 months', d: 'Shipped to production, then stabilized it' },
   { k: 'Shipped', v: 'Play Store', d: 'Built a crypto wallet, start to store' },
 ];
@@ -14,21 +14,20 @@ const receipts = [
   <section class="hero shell">
     <div class="hero__grid">
       <div class="hero__body">
-        <p class="hero__eyebrow label">Generalist by design</p>
+        <p class="hero__eyebrow label">Abdullah · Lead Software Engineer</p>
 
         <h1 class="hero__title">
-          I ship — <span class="hero__accent">whatever the stack</span>.
+          I build software and <span class="hero__accent">lead the teams behind it.</span>
         </h1>
 
         <p class="hero__lede">
-          Six years building production software across web, mobile, desktop, and
-          chain — Angular to React, C# services to on-chain integrations, a
-          two-month MVP to BMW-facing systems. The stack is a detail. Solving the
-          problem is the job.
+          At SOCO Engineers, I lead four engineers building software for BMW’s
+          engineering workflows. I also write the code. One recent rebuild cut
+          scheduler load time from 30 seconds to 3.
         </p>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="/work">See the work</a>
+          <a class="btn btn--primary" href="/work">Explore projects</a>
           <a class="btn btn--ghost" href="/contact">Get in touch</a>
         </div>
       </div>
@@ -52,11 +51,11 @@ const receipts = [
           </div>
           <div class="spec__row">
             <dt class="label">Experience</dt>
-            <dd>Shipping since 2019</dd>
+            <dd>Since 2019</dd>
           </div>
           <div class="spec__row">
             <dt class="label">Domains</dt>
-            <dd>Web · Mobile · Desktop · Chain</dd>
+            <dd>Web · Mobile · Desktop · Blockchain</dd>
           </div>
           <div class="spec__row">
             <dt class="label">Currently</dt>
@@ -164,8 +163,8 @@ const receipts = [
   }
 
   .hero__title {
-    font-size: var(--fs-display);
-    max-width: 16ch;
+    font-size: clamp(2.5rem, 4.6vw, 4rem);
+    max-width: 19ch;
     margin-bottom: var(--sp-6);
   }
   .hero__accent {

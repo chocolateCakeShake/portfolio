@@ -1,16 +1,17 @@
 ---
+import Projects from '../components/Projects.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// --- Overlap Map: a career timeline that shows CONCURRENT roles a linear CV hides.
-// Axis runs Jan 2019 → Dec 2026 (96 months, one column per year).
-const AXIS_START = 2019; // Jan of this year = index 0
-const AXIS_MONTHS = 96; // through Dec 2026 → 8 clean year columns
-const NOW = { y: 2026, m: 7 }; // Present marker (Jul 2026)
-
+// Extend the timeline with each new year at build time.
+const AXIS_START = 2019;
+const today = new Date();
+const NOW = { y: today.getUTCFullYear(), m: today.getUTCMonth() + 1 };
+const yearCount = NOW.y - AXIS_START + 1;
+const AXIS_MONTHS = yearCount * 12;
 const idx = (y: number, m: number) => (y - AXIS_START) * 12 + (m - 1);
 const pct = (y: number, m: number) => (idx(y, m) / AXIS_MONTHS) * 100;
-const nowPct = pct(NOW.y, NOW.m);
-const years = Array.from({ length: 8 }, (_, i) => AXIS_START + i);
+const nowPct = pct(NOW.y, NOW.m + 1);
+const years = Array.from({ length: yearCount }, (_, i) => AXIS_START + i);
 
 // Bars ordered by start date (top → bottom) so the overlap reads visually.
 const track = [
@@ -29,10 +30,10 @@ const roles = [
     period: 'Oct 2024 — Present',
     lede: 'Lead a 4-engineer team on BMW-facing systems — own hiring, review every merge, and take point on production incidents.',
     points: [
-      'Rebuilt a critical scheduler from scratch (React, vanilla CSS): 30s → 3s load, with drag-and-drop rescheduling and conflict detection — shipped in 6 weeks.',
-      'Ported all legacy jQuery HTML reports to a Next.js app in 2 weeks, saving months of planned backend rewrite.',
-      'Rolled out Claude Code org-wide with a structured CLAUDE.md hierarchy and custom commands that measurably sped up delivery.',
-      'Set the engineering bar: TypeScript strictness, ESLint/Prettier, Husky pre-commit pipelines, and a tailored technical hiring pipeline.',
+      'Designed technical assessments and conducted interviews across two hiring cycles.',
+      'Proposed a background daemon that removed the need for a separate Electron app.',
+      'Rolled out Claude Code across the organization and maintain shared project instructions and commands.',
+      'Set the engineering bar: TypeScript strictness, ESLint/Prettier, Husky pre-commit pipelines, and code review guidelines.',
     ],
     stack: ['React', 'Next.js', 'TypeScript', 'Claude Code'],
   },
@@ -40,7 +41,7 @@ const roles = [
     org: 'Avento Labs',
     title: 'Software Engineer',
     period: 'Aug 2022 — Oct 2024',
-    lede: 'Shipped across web, mobile, and chain — from zero to production and beyond.',
+    lede: 'Led web projects, built mobile software and mentored new hires.',
     points: [
       'Shipped a full MVP in 2 months, then took it to production and stabilized it with high-impact post-launch features.',
       'Led 4 projects on Next.js with 3 production deployments.',
@@ -85,18 +86,17 @@ const roles = [
 ];
 ---
 
-<BaseLayout title="Work — Abdullah" description="Six years of shipping across web, mobile, desktop, and chain — with the overlaps a linear CV hides.">
+<BaseLayout title="Work — Abdullah" description="How I cut scheduler load time by 90%, migrated legacy reports and built restaurant software for the Saudi market.">
   <section class="intro shell">
-    <p class="label">Work</p>
-    <h1 class="intro__title">The overlap a résumé hides.</h1>
-    <p class="intro__lede">
-      Six years rarely run in a straight line. These roles ran concurrently —
-      day job, side work, and the next thing, all at once. Here's the real shape
-      of it, then the problems each one solved.
-    </p>
+    <p class="label">Selected projects</p>
+    <h1 class="intro__title">Engineering decisions in practice</h1>
+    <p class="intro__lede">Two rebuilds at SOCO and a restaurant platform spanning web and desktop.</p>
+    <a href="#experience">Skip to experience ↓</a>
   </section>
 
-  <section class="map shell" aria-label="Career timeline">
+  <Projects />
+
+  <section class="map shell" id="experience" aria-label="Career timeline">
     <div class="map__panel">
       <div class="map__head">
         <span class="label">Overlap map</span>
@@ -107,22 +107,22 @@ const roles = [
       </div>
 
       <div class="map__scroll">
-        <div class="map__grid">
+        <div class="map__grid" style={`--year-width:${100 / yearCount}%`}>
           <!-- Year axis -->
           <div class="map__axis" aria-hidden="true">
             <div class="map__axis-label"></div>
             <div class="map__axis-track">
               {years.map((y, i) => (
-                <span class="map__year" style={`left:${(i / 8) * 100}%`}>{y}</span>
+                <span class="map__year" style={`left:${(i / yearCount) * 100}%`}>{y}</span>
               ))}
-              <span class="map__now-label" style={`left:${nowPct}%`}>Now</span>
+
             </div>
           </div>
 
           <!-- Role bars -->
           {track.map((t) => {
             const left = pct(t.from[0], t.from[1]);
-            const width = pct(t.to[0], t.to[1]) - left;
+            const width = pct(t.to[0], t.to[1] + 1) - left;
             return (
               <div class="map__row">
                 <div class="map__row-label">
@@ -156,7 +156,7 @@ const roles = [
   <section class="roles shell" aria-label="Experience detail">
     <header class="roles__head">
       <p class="label">Experience</p>
-      <h2 class="roles__title">Problem → outcome, role by role</h2>
+      <h2 class="roles__title">Roles and responsibilities</h2>
     </header>
 
     <div class="roles__list">
@@ -207,6 +207,7 @@ const roles = [
 
   /* --- Overlap Map panel (Cloudscape container) --- */
   .map {
+    scroll-margin-top: var(--shell-h);
     padding-bottom: var(--sp-16);
   }
   .map__panel {
@@ -268,13 +269,12 @@ const roles = [
   .map__axis-track {
     position: relative;
     height: 1.25rem;
-    /* faint year gridlines every 1/8 */
     background-image: repeating-linear-gradient(
       to right,
       var(--border) 0,
       var(--border) 1px,
       transparent 1px,
-      transparent 12.5%
+      transparent var(--year-width)
     );
   }
   .map__year {
@@ -289,16 +289,6 @@ const roles = [
   .map__year:first-child {
     transform: none;
   }
-  .map__now-label {
-    position: absolute;
-    top: 0;
-    transform: translateX(-50%);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--accent-ix);
-  }
-
   /* Rows */
   .map__row {
     display: grid;
@@ -330,7 +320,7 @@ const roles = [
       var(--border) 0,
       var(--border) 1px,
       transparent 1px,
-      transparent 12.5%
+      transparent var(--year-width)
     );
   }
   .bar {
